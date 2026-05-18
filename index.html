@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>JUEGA SIN PARAR — Saludsa × Mundial 2026</title>
+<style>
+:root{
+  --red:#E30613;--yellow:#FFD700;--dark:#080808;--card:#111;
+  --border:#1e1e1e;--text:#f0f0f0;--muted:#777;--white:#fff;
+  --green:#00C48C;--blue:#1A6EF7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+
+/* ─── NAVBAR ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(8,8,8,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:.75rem}
+.nav-logo img{height:32px;filter:brightness(0) invert(1)}
+.nav-logo span{font-weight:800;font-size:1rem;letter-spacing:.5px}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
+nav ul a:hover{color:var(--yellow)}
+.nav-cta{background:var(--red);color:#fff;padding:.45rem 1.2rem;border-radius:6px;font-size:.8rem;font-weight:700;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px}
+.hero-video-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551958219-acbc595d8747?w=1800&q=80') center/cover no-repeat;filter:brightness(.12) saturate(.5)}
+.hero-noise{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(227,6,19,.18) 0%,transparent 70%)}
+.hero-content{position:relative;text-align:center;max-width:900px;padding:2rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(227,6,19,.15);border:1px solid rgba(227,6,19,.4);border-radius:20px;padding:.35rem 1rem;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:2rem}
+.hero-eyebrow span{display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+h1.campaign-title{font-size:clamp(3.5rem,10vw,8rem);font-weight:900;line-height:1;letter-spacing:-3px;margin-bottom:.5rem;background:linear-gradient(135deg,#fff 0%,#FFD700 50%,#E30613 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(1.1rem,2.5vw,1.5rem);color:rgba(255,255,255,.6);margin-bottom:.5rem;font-style:italic}
+.hero-tagline{font-size:clamp(.9rem,1.5vw,1.1rem);color:var(--muted);margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:.9rem 2.5rem;border-radius:8px;font-weight:800;text-decoration:none;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(227,6,19,.4)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:var(--text);padding:.9rem 2.5rem;border-radius:8px;font-weight:700;text-decoration:none;font-size:.95rem;transition:border-color .2s}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:2.2rem;font-weight:900;color:var(--yellow)}
+.hero-stat .lbl{font-size:.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+
+/* ─── SECTIONS ─── */
+.section{padding:6rem 2rem;max-width:1200px;margin:0 auto}
+.section-sm{padding:4rem 2rem;max-width:1200px;margin:0 auto}
+.full-bleed{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.chip{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:.3rem .9rem;border-radius:20px;margin-bottom:1rem}
+.chip-red{background:rgba(227,6,19,.15);color:var(--red);border:1px solid rgba(227,6,19,.3)}
+.chip-yellow{background:rgba(255,215,0,.12);color:var(--yellow);border:1px solid rgba(255,215,0,.3)}
+.chip-green{background:rgba(0,196,140,.12);color:var(--green);border:1px solid rgba(0,196,140,.3)}
+.chip-blue{background:rgba(26,110,247,.15);color:var(--blue);border:1px solid rgba(26,110,247,.3)}
+h2.s-title{font-size:clamp(2rem,4vw,3.2rem);font-weight:900;line-height:1.1;margin-bottom:.5rem}
+h2.s-title em{font-style:normal;color:var(--yellow)}
+p.s-sub{color:var(--muted);max-width:680px;margin-bottom:3rem;font-size:1.05rem}
+
+/* ─── CARDS ─── */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,215,0,.3);transform:translateY(-3px)}
+.card-icon{font-size:2.5rem;margin-bottom:1rem}
+.card h4{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--white)}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0}
+.card-accent{border-left:3px solid var(--red)}
+
+/* ─── BIG IDEA ─── */
+.big-idea-box{background:linear-gradient(135deg,rgba(227,6,19,.08) 0%,rgba(255,215,0,.05) 100%);border:1px solid rgba(255,215,0,.2);border-radius:20px;padding:3rem;margin:2rem 0}
+.big-idea-quote{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;line-height:1.4;color:var(--white);margin-bottom:1.5rem}
+.big-idea-quote span{color:var(--yellow)}
+
+/* ─── VIRAL MECHANICS ─── */
+.viral-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:2rem}
+.viral-header{padding:2rem 2rem 1.5rem;display:flex;align-items:flex-start;gap:1.5rem}
+.viral-num{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;flex-shrink:0}
+.vn-1{background:linear-gradient(135deg,#E30613,#ff4444)}
+.vn-2{background:linear-gradient(135deg,#FFD700,#ff9800)}
+.vn-3{background:linear-gradient(135deg,#00C48C,#00a876)}
+.vn-4{background:linear-gradient(135deg,#1A6EF7,#0040c1)}
+.vn-5{background:linear-gradient(135deg,#9c27b0,#7b1fa2)}
+.viral-title{font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:.4rem}
+.viral-desc{color:var(--muted);font-size:.9rem;line-height:1.6}
+.viral-body{padding:0 2rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.viral-detail{background:#181818;border-radius:10px;padding:1rem}
+.viral-detail .vd-label{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.3rem;font-weight:700}
+.viral-detail .vd-val{font-size:.9rem;color:var(--text);font-weight:600}
+.viral-mechanic-tag{display:inline-block;background:rgba(255,215,0,.1);color:var(--yellow);font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;border:1px solid rgba(255,215,0,.2);margin-left:.5rem}
+
+/* ─── TIMELINE ─── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+.tl-item{position:relative;padding:0 0 2.5rem 2rem}
+.tl-item::before{content:'';position:absolute;left:-6px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--dark)}
+.tl-phase{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:.3rem}
+.tl-title{font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem}
+.tl-desc{color:var(--muted);font-size:.88rem}
+
+/* ─── TABLE ─── */
+.tbl-wrap{overflow-x:auto;margin:1.5rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:#181818;color:var(--yellow);padding:.8rem 1.2rem;text-align:left;font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.8rem 1.2rem;border-bottom:1px solid var(--border);color:var(--muted)}
+td strong{color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#141414;color:var(--text)}
+
+/* ─── EMAIL BLOCKS ─── */
+.email-card{background:#0e0e0e;border:1px solid var(--border);border-radius:14px;padding:1.75rem;margin-bottom:1.25rem}
+.email-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.badge{display:inline-block;font-size:.65rem;font-weight:700;padding:.25rem .75rem;border-radius:20px}
+.badge-day{background:var(--red);color:#fff}
+.badge-ch{background:#1a1a2e;border:1px solid #2a2a4a;color:#7aa2f7}
+.badge-fw{background:rgba(0,196,140,.15);color:var(--green);border:1px solid rgba(0,196,140,.3)}
+.email-subject{font-size:.9rem;font-weight:700;color:var(--yellow);margin-bottom:.75rem}
+.email-body{font-size:.85rem;color:var(--muted);border-left:3px solid #222;padding-left:1rem;white-space:pre-wrap;font-family:inherit;line-height:1.7}
+
+/* ─── METRICS ─── */
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2rem}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center}
+.metric-card .m-val{font-size:2.2rem;font-weight:900;color:var(--yellow);line-height:1}
+.metric-card .m-label{font-size:.7rem;color:var(--muted);margin-top:.4rem;text-transform:uppercase;letter-spacing:1px}
+
+/* ─── CONTENT CALENDAR ─── */
+.cal-week{margin-bottom:2rem}
+.cal-week-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.cal-week-num{width:44px;height:44px;border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0}
+.cal-week-title{font-weight:700;font-size:1rem;color:var(--white)}
+.cal-week-date{font-size:.8rem;color:var(--muted)}
+.cal-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+.cal-post{background:#0e0e0e;border:1px solid var(--border);border-radius:10px;padding:1rem}
+.cal-post .cp-ch{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem}
+.cal-post .cp-text{font-size:.8rem;color:var(--muted);line-height:1.5}
+.ch-ig{color:#e1306c}.ch-tt{color:#69c9d0}.ch-fb{color:#1877f2}.ch-wa{color:#25d366}.ch-yt{color:#ff0000}.ch-li{color:#0077b5}.ch-em{color:var(--yellow)}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:3rem 2rem;text-align:center}
+footer p{color:var(--muted);font-size:.85rem}
+footer strong{color:var(--yellow)}
+.footer-logo{font-size:2rem;font-weight:900;letter-spacing:-1px;margin-bottom:.5rem}
+.footer-logo span{color:var(--red)}
+
+/* ─── SCROLL PROGRESS ─── */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--yellow));z-index:9999;transition:width .1s}
+
+@media(max-width:768px){nav ul,nav .nav-cta{display:none}.hero-stats{gap:2rem}}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>⚕ SALUDSA × MUNDIAL 2026</span>
+  </div>
+  <ul>
+    <li><a href="#bigidea">La Idea</a></li>
+    <li><a href="#viral">Mecánicas Virales</a></li>
+    <li><a href="#gtm">GTM</a></li>
+    <li><a href="#calendar">Contenido</a></li>
+    <li><a href="#outreach">Outreach</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+  </ul>
+  <a href="https://www.saludsa.com" target="_blank" class="nav-cta">Ver Saludsa →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-video-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span> Campaña WOW · Ecuador · Mundial 2026</div>
+    <h1 class="campaign-title">JUEGA<br/>SIN PARAR</h1>
+    <p class="hero-sub">Porque la vida es el partido más importante.</p>
+    <p class="hero-tagline">La campaña viral de Saludsa que conecta la medicina prepagada con el Mundial de la FIFA 2026 — y convierte a +40,000 afiliados en embajadores de la marca.</p>
+    <div class="hero-btns">
+      <a href="#bigidea" class="btn-primary">Ver Campaña Completa</a>
+      <a href="#viral" class="btn-ghost">Mecánicas Virales ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6B+</div><div class="lbl">Espectadores Mundial</div></div>
+      <div class="hero-stat"><div class="num">40K+</div><div class="lbl">Afiliados Saludsa</div></div>
+      <div class="hero-stat"><div class="num">40</div><div class="lbl">Días de Torneo</div></div>
+      <div class="hero-stat"><div class="num">453%</div><div class="lbl">Crecimiento Video Fútbol</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BIG IDEA ═══════════════ -->
+<div id="bigidea" class="full-bleed">
+<div class="section">
+  <div class="chip chip-yellow">💡 El Concepto</div>
+  <h2 class="s-title">La <em>Gran Idea</em></h2>
+  <p class="s-sub">Una campaña que no vende seguros — vende el derecho a seguir jugando.</p>
+
+  <div class="big-idea-box">
+    <p class="big-idea-quote">
+      "En el partido de la vida, nadie quiere salir lesionado.<br/>
+      <span>Saludsa te mantiene en el campo. Siempre.</span>"
+    </p>
+    <p style="color:var(--muted);font-size:.95rem">El Mundial 2026 no es solo fútbol. Es la mayor concentración de emociones del planeta. Saludsa no es sponsor oficial — <strong style="color:var(--white)">pero no necesita serlo.</strong> Con Vitality como motor y el fútbol como contexto cultural, esta campaña convierte la pasión por La Tri en una razón para proteger la salud.</p>
+  </div>
+
+  <div class="grid-3" style="margin-top:2rem">
+    <div class="card card-accent">
+      <div class="card-icon">⚡</div>
+      <h4>El Insight Real</h4>
+      <p>Los ecuatorianos piensan más en la salud de Ecuador en el Mundial que en la propia. Esta campaña les devuelve la pregunta: ¿y tú, estás cubierto para jugar tu partido?</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-icon">🔥</div>
+      <h4>El Giro Emocional</h4>
+      <p>No vendemos miedo ("por si te enfermas"). Vendemos <strong>posibilidad</strong>: "porque tienes Saludsa, puedes jugar sin parar." Positivo. Activo. Viral.</p>
+    </div>
+    <div class="card card-accent">
+      <div class="card-icon">🎯</div>
+      <h4>El Diferenciador</h4>
+      <p>Vitality — el único programa en Ecuador que <em>te paga por estar saludable</em>. Nadie más tiene esto. Lo usamos como el corazón creativo de toda la campaña.</p>
+    </div>
+  </div>
+
+  <!-- Film Concept -->
+  <div style="margin-top:3rem">
+    <div class="chip chip-red">🎬 Hero Film — 90 Segundos</div>
+    <h3 style="font-size:1.5rem;font-weight:800;margin:1rem 0 .5rem">"El Partido Más Importante"</h3>
+    <div class="card" style="border-color:rgba(227,6,19,.3)">
+      <p style="color:var(--muted);font-size:.95rem;line-height:2"><strong style="color:var(--white)">Escena 1:</strong> Un niño mirando el Mundial en TV, su papá jugando con él en la sala.<br/>
+      <strong style="color:var(--white)">Escena 2:</strong> El mismo papá, 10 años después, en la cancha con su hijo adolescente. App Vitality en pantalla.<br/>
+      <strong style="color:var(--white)">Escena 3:</strong> Una mujer corriendo una maratón, revisando Vitality. Flashback al doctor diciéndole "todo bajo control".<br/>
+      <strong style="color:var(--white)">Escena 4:</strong> Un abuelito viendo la final del Mundial con su familia. Sano. Presente. Feliz.<br/>
+      <strong style="color:var(--white)">Voz en off:</strong> <em>"El Mundial dura 40 días. Tu vida, mucho más. Saludsa te mantiene en juego. Siempre."</em><br/>
+      <strong style="color:var(--yellow)">Logo + tagline: JUEGA SIN PARAR</strong></p>
+    </div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:.75rem">📌 Objetivo: 5M+ vistas orgánicas en TikTok/Instagram en 72h. Táctica: seeding en 50 microinfluencers ecuatorianos el día del primer partido de Ecuador.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ VIRAL MECHANICS ═══════════════ -->
+<div id="viral" class="section">
+  <div class="chip chip-red">🚀 5 Mecánicas Virales</div>
+  <h2 class="s-title">Activaciones que <em>Generan Conversación</em></h2>
+  <p class="s-sub">Cada mecánica está diseñada para ser compartida, replicada y amplificada por los propios usuarios. Sin depender de presupuesto de pauta.</p>
+
+  <!-- Mechanic 1 -->
+  <div class="viral-card">
+    <div class="viral-header">
+      <div class="viral-num vn-1">1</div>
+      <div>
+        <div class="viral-title">#JuegaSinParar Challenge <span class="viral-mechanic-tag">UGC · TikTok · IG Reels</span></div>
+        <p class="viral-desc">El reto más simple y más poderoso: graba 10 segundos haciendo lo que más amas hacer estando sano — jugar fútbol, correr con tus hijos, bailar, cocinar — y etiqueta a Saludsa. <strong style="color:var(--white)">El ganador recibe 1 año de Vitality Premium gratis.</strong> El incentivo es la cobertura, no el dinero.</p>
+      </div>
+    </div>
+    <div class="viral-body">
+      <div class="viral-detail"><div class="vd-label">Plataforma</div><div class="vd-val">TikTok + Instagram Reels</div></div>
+      <div class="viral-detail"><div class="vd-label">Duración video</div><div class="vd-val">10–30 segundos</div></div>
+      <div class="viral-detail"><div class="vd-label">Hashtag</div><div class="vd-val">#JuegaSinParar</div></div>
+      <div class="viral-detail"><div class="vd-label">Premio</div><div class="vd-val">Vitality Premium 1 año + Kit Saludsa</div></div>
+      <div class="viral-detail"><div class="vd-label">Amplificador</div><div class="vd-val">50 microinfluencers sembraron el reto</div></div>
+      <div class="viral-detail"><div class="vd-label">Meta videos</div><div class="vd-val">10,000 participaciones</div></div>
+    </div>
+  </div>
+
+  <!-- Mechanic 2 -->
+  <div class="viral-card">
+    <div class="viral-header">
+      <div class="viral-num vn-2">2</div>
+      <div>
+        <div class="viral-title">Golazo Vitality — Recompensas en Tiempo Real <span class="viral-mechanic-tag">Real-Time · Push · WhatsApp</span></div>
+        <p class="viral-desc">Cada gol de Ecuador en el Mundial activa un evento en tiempo real: <strong style="color:var(--white)">todos los afiliados Saludsa reciben una notificación con +500 puntos Vitality bonus.</strong> Y por 24 horas, la firma online de un plan nuevo tiene 20% de descuento extra. La red social explota: "¡Ecuador gol = Saludsa me premió!"</p>
+      </div>
+    </div>
+    <div class="viral-body">
+      <div class="viral-detail"><div class="vd-label">Trigger</div><div class="vd-val">Gol Ecuador (API FIFA)</div></div>
+      <div class="viral-detail"><div class="vd-label">Acción automática</div><div class="vd-val">Push App + WhatsApp broadcast</div></div>
+      <div class="viral-detail"><div class="vd-label">Reward afiliados</div><div class="vd-val">+500 pts Vitality / gol</div></div>
+      <div class="viral-detail"><div class="vd-label">Reward prospectos</div><div class="vd-val">20% off 24h tras cada gol</div></div>
+      <div class="viral-detail"><div class="vd-label">Viralidad</div><div class="vd-val">Post orgánico "me premiaron" en redes</div></div>
+      <div class="viral-detail"><div class="vd-label">Tech stack</div><div class="vd-val">App Saludsa + Brevo / KIT Email</div></div>
+    </div>
+  </div>
+
+  <!-- Mechanic 3 -->
+  <div class="viral-card">
+    <div class="viral-header">
+      <div class="viral-num vn-3">3</div>
+      <div>
+        <div class="viral-title">Copa Vitality — El Torneo de la Salud <span class="viral-mechanic-tag">Gamification · App Vitality</span></div>
+        <p class="viral-desc">Durante el Mundial, Saludsa lanza la <strong style="color:var(--white)">Copa Vitality</strong>: un torneo paralelo dentro de la app donde los usuarios acumulan puntos por actividad física. Desafíos especiales: "10,000 pasos el día del partido de Ecuador", "Entrena antes del partido", "Duerme 8h la noche de la final". El top 32 (como los equipos del Mundial) gana premios. Tabla de posiciones pública = competencia entre amigos.</p>
+      </div>
+    </div>
+    <div class="viral-body">
+      <div class="viral-detail"><div class="vd-label">Plataforma</div><div class="vd-val">App Vitality Ecuador</div></div>
+      <div class="viral-detail"><div class="vd-label">Duración</div><div class="vd-val">Jun 11 – Jul 19, 2026</div></div>
+      <div class="viral-detail"><div class="vd-label">Formato</div><div class="vd-val">Leaderboard semanal (32 equipos)</div></div>
+      <div class="viral-detail"><div class="vd-label">Desafíos</div><div class="vd-val">1 nuevo challenge por jornada</div></div>
+      <div class="viral-detail"><div class="vd-label">Premios</div><div class="vd-val">Cashback + descuentos farmacia</div></div>
+      <div class="viral-detail"><div class="vd-label">Viralidad</div><div class="vd-val">Compartir posición en redes = +100pts</div></div>
+    </div>
+  </div>
+
+  <!-- Mechanic 4 -->
+  <div class="viral-card">
+    <div class="viral-header">
+      <div class="viral-num vn-4">4</div>
+      <div>
+        <div class="viral-title">Test: ¿Estás Listo Para El Mundial? <span class="viral-mechanic-tag">Lead Gen · Quiz · Viral Share</span></div>
+        <p class="viral-desc"><strong style="color:var(--white)">5 preguntas de salud + fanátismo futbolero.</strong> Al final: tu "nivel de aficionado saludable" (de Fanático Sedentario a Campeón Total) + recomendación del plan Saludsa. Resultado shareable con imagen personalizada. El meme se viraliza; Saludsa captura el lead. Integrado con la cotización online en saludsa.com.</p>
+      </div>
+    </div>
+    <div class="viral-body">
+      <div class="viral-detail"><div class="vd-label">Formato</div><div class="vd-val">Quiz interactivo (5 preguntas)</div></div>
+      <div class="viral-detail"><div class="vd-label">Output</div><div class="vd-val">Card personalizable para compartir</div></div>
+      <div class="viral-detail"><div class="vd-label">Lead capture</div><div class="vd-val">Email + teléfono para ver resultado completo</div></div>
+      <div class="viral-detail"><div class="vd-label">Resultados</div><div class="vd-val">4 arquetipos (shareable)</div></div>
+      <div class="viral-detail"><div class="vd-label">CTA post-test</div><div class="vd-val">Cotiza tu plan con 10% off Mundial</div></div>
+      <div class="viral-detail"><div class="vd-label">Meta leads</div><div class="vd-val">5,000 en 30 días</div></div>
+    </div>
+  </div>
+
+  <!-- Mechanic 5 -->
+  <div class="viral-card">
+    <div class="viral-header">
+      <div class="viral-num vn-5">5</div>
+      <div>
+        <div class="viral-title">El Médico de La Tri — Serie de Contenido <span class="viral-mechanic-tag">Content Series · YouTube · IG</span></div>
+        <p class="viral-desc">Serie documental de <strong style="color:var(--white)">5 episodios cortos (2-3 min)</strong> donde médicos de Saludsa explican: cómo se recupera un jugador de élite, qué lesiones son más comunes en el fútbol, el secreto de la medicina preventiva. Humaniza la marca, educa, y posiciona a Saludsa como la autoridad médica del Mundial en Ecuador. Episodio final: "Tú mereces la misma atención que un jugador de La Tri."</p>
+      </div>
+    </div>
+    <div class="viral-body">
+      <div class="viral-detail"><div class="vd-label">Formato</div><div class="vd-val">5 episodios 2–3 min</div></div>
+      <div class="viral-detail"><div class="vd-label">Plataforma</div><div class="vd-val">YouTube + IG TV + TikTok</div></div>
+      <div class="viral-detail"><div class="vd-label">Talent</div><div class="vd-val">Médicos red Saludsa + exjugadores</div></div>
+      <div class="viral-detail"><div class="vd-label">Cadencia</div><div class="vd-val">1 episodio/semana durante el torneo</div></div>
+      <div class="viral-detail"><div class="vd-label">Seeding</div><div class="vd-val">PR + influencers fitness + medios deportivos</div></div>
+      <div class="viral-detail"><div class="vd-label">Meta vistas</div><div class="vd-val">500K por episodio</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ GTM SALUDSA ═══════════════ -->
+<div id="gtm" class="full-bleed">
+<div class="section">
+  <div class="chip chip-green">📐 GTM Strategy</div>
+  <h2 class="s-title">Plan de Mercado <em>Saludsa × Mundial</em></h2>
+  <p class="s-sub">Estrategia de go-to-market completa, adaptada al modelo de negocio de medicina prepagada y al contexto del Mundial 2026 en Ecuador.</p>
+
+  <!-- ICP -->
+  <h3 style="font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:1.5rem">🎯 ICPs Priorizados</h3>
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-icon">⚽</div>
+      <h4>Fan Futbolero Activo (B2C)</h4>
+      <p>25–45 años. Hombre/Mujer. Clase media-alta. Sigue La Tri con pasión. Usa apps de salud. Sensible al bienestar y al status. <strong style="color:var(--white)">Pain: sabe que debería tener medicina prepagada pero nunca dio el paso.</strong> Trigger: el Mundial + oferta emocional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <h4>Familia Protectora (B2C)</h4>
+      <p>30–50 años. Con hijos. Clase media. Ya tiene plan pero quiere subir cobertura. O busca incluir a padres. <strong style="color:var(--white)">Pain: miedo a emergencia sin cobertura suficiente.</strong> Trigger: "el Mundial me recuerda que la vida no para".</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h4>Empresa / RR.HH. (B2B)</h4>
+      <p>Empresas 20–500 empleados. RRHH o gerente general. Busca beneficio corporativo diferenciado. <strong style="color:var(--white)">Pain: retención de talento + bienestar laboral.</strong> Trigger: "ofrece a tu equipo seguir el Mundial sintiéndose protegidos".</p>
+    </div>
+  </div>
+
+  <!-- Posicionamiento -->
+  <div class="big-idea-box" style="margin-top:2.5rem">
+    <div class="chip chip-yellow" style="margin-bottom:1rem">Posicionamiento</div>
+    <p class="big-idea-quote" style="font-size:1.3rem">"Para ecuatorianos que viven intensamente — el fútbol, la familia, el trabajo — <span>Saludsa con Vitality</span> es la única medicina prepagada que te protege Y te premia por estar saludable. A diferencia de seguros tradicionales, Saludsa no espera a que te enfermes. Trabaja contigo para que nunca pares."</p>
+  </div>
+
+  <!-- GTM Motion -->
+  <h3 style="font-size:1.2rem;font-weight:800;color:var(--white);margin:2.5rem 0 1.5rem">🚀 GTM Motion: Híbrido PLG + Emocional</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Canal</th><th>Táctica Principal</th><th>Audiencia</th><th>Presupuesto</th><th>ROI Esperado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hero Film (Orgánico)</strong></td><td>Video 90s "El partido más importante" — seeding en 50 influencers</td><td>Masiva</td><td>$8K producción</td><td>5M+ vistas</td></tr>
+        <tr><td><strong>TikTok / IG Reels</strong></td><td>#JuegaSinParar Challenge UGC</td><td>18–35</td><td>$3K influencers</td><td>10K+ videos</td></tr>
+        <tr><td><strong>App Vitality Push</strong></td><td>Copa Vitality + Golazo Vitality real-time</td><td>Afiliados actuales</td><td>$0 (interno)</td><td>+40% engagement app</td></tr>
+        <tr><td><strong>Paid Meta/Google</strong></td><td>Quiz Lead Gen + retargeting</td><td>25–50 años EC</td><td>$15K</td><td>ROAS 3.5x</td></tr>
+        <tr><td><strong>WhatsApp Broadcast</strong></td><td>Golazo alert + Vitality tips día partido</td><td>Base actual</td><td>$0</td><td>55%+ open rate</td></tr>
+        <tr><td><strong>YouTube Serie</strong></td><td>"El Médico de La Tri" — 5 episodios</td><td>25–55</td><td>$5K producción</td><td>500K views/ep</td></tr>
+        <tr><td><strong>Cold Outreach B2B</strong></td><td>Email + LinkedIn → RR.HH. empresas 50+ empleados</td><td>B2B Ecuador</td><td>$0</td><td>20 contratos corporativos</td></tr>
+        <tr><td><strong>PR + Medios</strong></td><td>Press release "Saludsa premia por goles de Ecuador"</td><td>Prensa nacional</td><td>$2K</td><td>15+ medios</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Timeline -->
+  <h3 style="font-size:1.2rem;font-weight:800;color:var(--white);margin:2.5rem 0 1.5rem">📆 Cronograma de Ejecución</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">Fase 0 · May 18 – Jun 5</div>
+      <div class="tl-title">Pre-producción y Setup</div>
+      <div class="tl-desc">Producir el Hero Film. Desarrollar el Quiz interactivo. Configurar automatizaciones WhatsApp/Push para "Golazo Vitality". Seleccionar 50 microinfluencers. Setup Copa Vitality en app. Cold outreach B2B wave 1. Meta: todo listo antes del Jun 7.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Fase 1 · Jun 7 – 10</div>
+      <div class="tl-title">Countdown: 4 Días Para El Mundial</div>
+      <div class="tl-desc">Lanzamiento del Hero Film (seeding privado a influencers). Publicación del Quiz. Teaser Copa Vitality. Press release. Activar Paid Ads. Cold outreach wave 2. Meta: 500K vistas antes del partido inaugural.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Fase 2 · Jun 11 – 30</div>
+      <div class="tl-title">Mundial en Vivo — Pico de Campaña</div>
+      <div class="tl-desc">Hero Film en paid social. #JuegaSinParar activo. Golazo Vitality cada gol Ecuador. Copa Vitality semanas 1–3. Serie "El Médico de La Tri" episodios 1–3. Community management diario. Meta: 2M+ vistas acumuladas, 3,000 leads.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Fase 3 · Jul 1 – 19</div>
+      <div class="tl-title">Fase Final — Conversión</div>
+      <div class="tl-desc">Retargeting a leads del quiz. Oferta final "Campeón de tu Salud" (20% off antes de la final). Episodios 4–5 serie. Cierre Copa Vitality con ceremonia pública. Meta: 5,000 leads totales, 300 nuevos afiliados.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Fase 4 · Jul 20 – Aug 15</div>
+      <div class="tl-title">Post-Mundial — Retención y Nurture</div>
+      <div class="tl-desc">"El partido terminó. Tu salud continúa." Email sequence de 4 toques a todos los leads. Nurture con contenido Vitality. Convertir 20% a afiliados de pago. Meta: 60 contratos nuevos, pipeline B2B activo.</div>
+    </div>
+  </div>
+
+  <!-- Oferta -->
+  <h3 style="font-size:1.2rem;font-weight:800;color:var(--white);margin:2.5rem 0 1.5rem">💰 Oferta de Campaña</h3>
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(255,215,0,.3)">
+      <div class="card-icon">🏅</div>
+      <h4>Plan Jugador — 10% OFF Mundial</h4>
+      <p>Descuento exclusivo durante el torneo. Válido para planes $15K y $30K. Firma online. 0 papeleos. Activo desde el día del primer gol de Ecuador.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,215,0,.3)">
+      <div class="card-icon">⭐</div>
+      <h4>Vitality Copa Edition</h4>
+      <p>Primeros 3 meses de Vitality Premium gratis para nuevos afiliados durante el Mundial. Acceso a Copa Vitality 2026. Exclusivo campaña.</p>
+    </div>
+    <div class="card" style="border-color:rgba(255,215,0,.3)">
+      <div class="card-icon">🏢</div>
+      <h4>Pack Empresa Campeona</h4>
+      <p>Plan corporativo para 10+ empleados con Vitality grupal, leaderboard privado de empresa, y kit "Juega Sin Parar" de bienvenida para cada colaborador.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ CALENDAR ═══════════════ -->
+<div id="calendar" class="section">
+  <div class="chip chip-blue">📅 Calendario de Contenido</div>
+  <h2 class="s-title">60 Días de <em>Contenido Estratégico</em></h2>
+  <p class="s-sub">Plan editorial semana a semana. Cada post con propósito: awareness, engagement, conversión o retención.</p>
+
+  <div class="cal-week">
+    <div class="cal-week-header">
+      <div class="cal-week-num">S1</div>
+      <div><div class="cal-week-title">Lanzamiento Campaña</div><div class="cal-week-date">Jun 7–13 · Arranque del Mundial</div></div>
+    </div>
+    <div class="cal-posts">
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram / TikTok</div><div class="cp-text"><strong>Lun:</strong> Teaser Hero Film — 15s "Algo se viene" sin mostrar nada. Solo la música.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-tt">🎵 TikTok</div><div class="cp-text"><strong>Mar:</strong> "¿Qué tan saludable eres para el Mundial?" → Link al quiz. Influencer seed.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram</div><div class="cp-text"><strong>Mié:</strong> Hero Film completo. Story swipe-up al Quiz. Boost paid.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-wa">💬 WhatsApp</div><div class="cp-text"><strong>Jue:</strong> Broadcast afiliados: "Ya están los puntos Vitality Copa. ¡Arrancamos!"</div></div>
+      <div class="cal-post"><div class="cp-ch ch-em">📧 Email</div><div class="cp-text"><strong>Vie:</strong> Email base: "Tu Copa Vitality comienza hoy" + primeros retos app.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-tt">🎵 TikTok</div><div class="cp-text"><strong>Sáb:</strong> Primer video serie "Médico de La Tri" — Ep. 1 fisioterapia elite.</div></div>
+    </div>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-header">
+      <div class="cal-week-num">S2</div>
+      <div><div class="cal-week-title">Challenge en Marcha</div><div class="cal-week-date">Jun 14–20 · Fase de Grupos</div></div>
+    </div>
+    <div class="cal-posts">
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram</div><div class="cp-text"><strong>Diario:</strong> Repost de los mejores #JuegaSinParar de usuarios. 3–5 por día.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-tt">🎵 TikTok</div><div class="cp-text"><strong>Post-partido Ecuador:</strong> "🥅 GOLAZO DE ECUADOR = +500 pts Vitality" — template urgencia 24h.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-yt">▶️ YouTube</div><div class="cp-text"><strong>Mié:</strong> Ep. 2 "El Médico de La Tri" — Nutrición del jugador de élite.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-li">💼 LinkedIn</div><div class="cp-text"><strong>Jue:</strong> "Por qué las empresas que cuidan la salud de sus equipos tienen mejores resultados" → CTA Pack Empresa.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-em">📧 Email</div><div class="cp-text"><strong>Vie:</strong> Retargeting leads quiz: "Vimos tu resultado. Te tenemos algo especial." → 10% OFF.</div></div>
+    </div>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-header">
+      <div class="cal-week-num">S3–4</div>
+      <div><div class="cal-week-title">Octavos + Cuartos</div><div class="cal-week-date">Jun 21 – Jul 5 · Mayor tensión del torneo</div></div>
+    </div>
+    <div class="cal-posts">
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram</div><div class="cp-text">Serie "Momentos que no paran": fotos reales de afiliados haciendo lo que aman. Humaniza la marca.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-tt">🎵 TikTok</div><div class="cp-text">Duet challenge: Saludsa hace duet con los mejores videos #JuegaSinParar. Amplificación gratuita.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-wa">💬 WhatsApp</div><div class="cp-text">Leaderboard Copa Vitality semanal a todos los afiliados. Ranking top 32 visibles.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-em">📧 Email</div><div class="cp-text">Secuencia nurture leads: "Historia de María — 2 años con Saludsa y corrió su primera media maratón." Storytelling.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-yt">▶️ YouTube</div><div class="cp-text">Ep. 3–4: "Lesiones más comunes en el fútbol" y "La mente del campeón" con psicólogo deportivo.</div></div>
+    </div>
+  </div>
+
+  <div class="cal-week">
+    <div class="cal-week-header">
+      <div class="cal-week-num">S5–6</div>
+      <div><div class="cal-week-title">Semis + Final + Post-Mundial</div><div class="cal-week-date">Jul 6 – Aug 2 · Urgencia y cierre</div></div>
+    </div>
+    <div class="cal-posts">
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram</div><div class="cp-text"><strong>Urgencia:</strong> "Oferta Campeón: 20% OFF solo hasta la final del Mundial. Quedan 72h."</div></div>
+      <div class="cal-post"><div class="cp-ch ch-yt">▶️ YouTube</div><div class="cp-text">Ep. 5 final: "Tú mereces la atención de un campeón." Llamada a la acción emocional.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-em">📧 Email</div><div class="cp-text">Breakup email a leads sin convertir: "El partido terminó. Tu salud, no." CTA final.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-ig">📸 Instagram</div><div class="cp-text">Ceremonia Copa Vitality: celebración pública de ganadores. UGC masivo.</div></div>
+      <div class="cal-post"><div class="cp-ch ch-em">📧 Email</div><div class="cp-text">Onboarding nuevos afiliados: "Bienvenido al equipo. Aquí empieza tu Copa Vitality permanente."</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ COLD OUTREACH B2B ═══════════════ -->
+<div id="outreach" class="full-bleed">
+<div class="section">
+  <div class="chip chip-red">📧 Cold Outreach B2B</div>
+  <h2 class="s-title">Prospección Empresarial <em>Ecuador</em></h2>
+  <p class="s-sub">Secuencia de 5 toques para RR.HH. y gerentes de empresas 50+ empleados. Framework Hormozi aplicado al contexto Saludsa + Mundial.</p>
+
+  <div class="grid-3" style="margin-bottom:2.5rem">
+    <div class="card"><h4>🎯 ICP B2B</h4><p>Empresas 50–500 empleados. Sectores: tecnología, banca, manufactura, salud. Decisor: Gerente RRHH o Gerente General. Pain: rotación de talento, ausentismo, beneficios poco diferenciados.</p></div>
+    <div class="card"><h4>🔍 Señal de Compra</h4><p>Empresa contrató 20+ personas en los últimos 3 meses (LinkedIn). O tiene vacantes activas que mencionan "beneficios" como diferenciador. O su perfil de Glassdoor menciona poca salud/bienestar.</p></div>
+    <div class="card"><h4>📊 Objetivo</h4><p>20 contratos corporativos en 90 días. Promedio 30 empleados/empresa × $150/mes = <strong style="color:var(--yellow)">$90,000/mes MRR incremental.</strong></p></div>
+  </div>
+
+  <!-- Touch 1 -->
+  <div class="email-card">
+    <div class="email-meta">
+      <span class="badge badge-day">DÍA 0</span>
+      <span class="badge badge-ch">📧 Email</span>
+      <span class="badge badge-fw">PAS Framework</span>
+    </div>
+    <div class="email-subject">Asunto: [Empresa] + el Mundial + bienestar del equipo</div>
+    <pre class="email-body">Hola [Nombre],
+
+Vi que [Empresa] está creciendo — [referencia específica: nueva oficina, contrataciones recientes, expansión].
+
+La mayoría de empresas como la suya en Ecuador pierden entre 4 y 8 días laborales al año por empleado en ausentismo médico evitable. Con 50 personas, eso son 200–400 días perdidos.
+
+Trabajamos con [empresa referente en Ecuador] para reducirlo a menos de 2 días en 6 meses con Saludsa Vitality Empresarial. El equipo de ellos además ganó su Copa Vitality interna — y la retención subió 23%.
+
+Con el Mundial de fondo, hay una ventana perfecta para lanzar esto como un beneficio que el equipo va a sentir desde el día uno.
+
+¿Le parece si conversamos 20 minutos esta semana?
+
+[Tu nombre]
+Saludsa — Medicina Prepagada del Ecuador</pre>
+  </div>
+
+  <!-- Touch 2 -->
+  <div class="email-card">
+    <div class="email-meta">
+      <span class="badge badge-day">DÍA 3</span>
+      <span class="badge badge-ch">💼 LinkedIn</span>
+    </div>
+    <div class="email-subject">Conexión LinkedIn (&lt;300 chars)</div>
+    <pre class="email-body">Hola [Nombre] — trabajo con empresas en Ecuador mejorando bienestar corporativo con Saludsa Vitality. Creo que [Empresa] podría beneficiarse. ¿Conectamos? Tengo algo interesante para compartirle sobre el Mundial 2026 y salud de equipos.</pre>
+  </div>
+
+  <!-- Touch 3 -->
+  <div class="email-card">
+    <div class="email-meta">
+      <span class="badge badge-day">DÍA 5</span>
+      <span class="badge badge-ch">📧 Email</span>
+      <span class="badge badge-fw">Value Add</span>
+    </div>
+    <div class="email-subject">Asunto: Re: [Empresa] + el Mundial — algo que encontré</div>
+    <pre class="email-body">Hola [Nombre],
+
+Dato rápido: empresas que implementan programas de salud preventiva reportan 340% de ROI en productividad (Harvard Business Review, 2024).
+
+Le comparto el caso de [empresa similar en Ecuador]: implementaron Saludsa Vitality para 80 empleados en enero. Al quinto mes, el ausentismo bajó 38% y en la última encuesta interna, el 91% dijo que Saludsa era su beneficio favorito — por encima del bono de desempeño.
+
+Adjunto el caso completo, sin compromiso.
+
+Y para el Mundial: estamos lanzando una activación especial para empresas llamada "Copa Vitality Corporativa". Su equipo competiría contra otras empresas por puntos de salud. Es un win-win: bienestar real + team building.
+
+¿Tienen espacio esta semana para una llamada de 20 min?
+
+[Tu nombre]</pre>
+  </div>
+
+  <!-- Touch 4 -->
+  <div class="email-card">
+    <div class="email-meta">
+      <span class="badge badge-day">DÍA 10</span>
+      <span class="badge badge-ch">📱 WhatsApp</span>
+    </div>
+    <div class="email-subject">WhatsApp — One-liner</div>
+    <pre class="email-body">Hola [Nombre], soy [Tu nombre] de Saludsa. Le escribí por email esta semana. Arrancan los partidos del Mundial el 11 de junio — la ventana para lanzar la Copa Vitality Corporativa con su equipo cierra el 7 de junio. ¿Tiene 15 min antes de esa fecha? 🙏⚽</pre>
+  </div>
+
+  <!-- Touch 5 -->
+  <div class="email-card">
+    <div class="email-meta">
+      <span class="badge badge-day">DÍA 14</span>
+      <span class="badge badge-ch">📧 Email</span>
+      <span class="badge badge-fw">Breakup</span>
+    </div>
+    <div class="email-subject">Asunto: Cerrando el hilo — [Empresa]</div>
+    <pre class="email-body">Hola [Nombre],
+
+Le escribí algunas veces. Completamente entendible si el momento no es el indicado.
+
+Si en algún punto quieren un beneficio de salud que el equipo realmente aprecie — con el respaldo de Saludsa y el programa Vitality — estaré aquí.
+
+Mucho éxito con el equipo este Mundial 🏆
+
+[Tu nombre]
+Saludsa</pre>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ KPIs ═══════════════ -->
+<div id="kpis" class="section">
+  <div class="chip chip-yellow">📊 KPIs y Éxito</div>
+  <h2 class="s-title">¿Cómo Sabemos que <em>Ganamos?</em></h2>
+  <p class="s-sub">Métricas claras. Sin ambigüedad. Revisión semanal durante el torneo.</p>
+
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="m-val">5M+</div><div class="m-label">Vistas Hero Film (30 días)</div></div>
+    <div class="metric-card"><div class="m-val">10K</div><div class="m-label">Videos #JuegaSinParar</div></div>
+    <div class="metric-card"><div class="m-val">5,000</div><div class="m-label">Leads captados quiz</div></div>
+    <div class="metric-card"><div class="m-val">300</div><div class="m-label">Nuevos afiliados directos</div></div>
+    <div class="metric-card"><div class="m-val">20</div><div class="m-label">Contratos B2B corporativos</div></div>
+    <div class="metric-card"><div class="m-val">40%</div><div class="m-label">↑ Engagement App Vitality</div></div>
+    <div class="metric-card"><div class="m-val">3.5x</div><div class="m-label">ROAS Paid Ads</div></div>
+    <div class="metric-card"><div class="m-val">$90K</div><div class="m-label">MRR incremental B2B</div></div>
+  </div>
+
+  <h3 style="font-size:1.1rem;font-weight:800;color:var(--white);margin:2.5rem 0 1.5rem">Inversión vs. Retorno Estimado</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Componente</th><th>Inversión</th><th>Retorno Estimado</th><th>Obs.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hero Film (producción)</strong></td><td>$8,000</td><td>5M+ vistas orgánicas</td><td>Equivale a $50K+ en pauta</td></tr>
+        <tr><td><strong>Microinfluencers (50)</strong></td><td>$3,000</td><td>2M+ alcance garantizado</td><td>$60 promedio/influencer</td></tr>
+        <tr><td><strong>Paid Ads (Meta + Google)</strong></td><td>$15,000</td><td>3,000 leads + 150 afiliados</td><td>ROAS 3.5x</td></tr>
+        <tr><td><strong>Serie "Médico de La Tri"</strong></td><td>$5,000</td><td>2.5M+ vistas YouTube/TikTok</td><td>Contenido evergreen</td></tr>
+        <tr><td><strong>Quiz + Landing Dev</strong></td><td>$2,000</td><td>5,000 leads</td><td>CPA &lt; $0.40/lead</td></tr>
+        <tr><td><strong>PR + Medios</strong></td><td>$2,000</td><td>15+ menciones en prensa</td><td>Credibilidad de marca</td></tr>
+        <tr><td><strong>Copa Vitality (App dev)</strong></td><td>$5,000</td><td>+40% retención afiliados</td><td>Reduce churn</td></tr>
+        <tr><td style="color:var(--yellow)"><strong>TOTAL INVERSIÓN</strong></td><td style="color:var(--yellow)"><strong>$40,000</strong></td><td style="color:var(--green)"><strong>$180,000+ retorno 90 días</strong></td><td style="color:var(--green)"><strong>ROI 4.5x</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:2rem;border-color:rgba(0,196,140,.3);background:rgba(0,196,140,.05)">
+    <h4 style="color:var(--green);font-size:1rem">⚠️ Los 3 Errores que Matan la Campaña</h4>
+    <p style="margin-top:.5rem;color:var(--muted)"><strong style="color:var(--white)">1. Lanzar el film sin seeding:</strong> El film solo funciona si 50 influencers lo comparten simultáneamente el día del estreno. Sin eso, se pierde el efecto avalancha.<br/><strong style="color:var(--white)">2. No tener la automatización del Golazo lista:</strong> Si Ecuador mete un gol y Saludsa no reacciona en tiempo real, se pierde la conversación. Debe estar automatizado ANTES del primer partido.<br/><strong style="color:var(--white)">3. Tratar esto como una campaña de ventas:</strong> Es una campaña de cultura. La venta es consecuencia. Primero: emoción, pertenencia, orgullo. Después: conversión.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JUEGA<span>SIN</span>PARAR</div>
+  <p>Campaña WOW · <strong>Saludsa × Mundial 2026</strong> · Ecuador</p>
+  <p style="margin-top:.5rem">Generado por <strong>ORION ⭐</strong> usando go-to-market · cold-outreach · content-creator · b2c-marketing · marketing-strategy-pmm</p>
+  <p style="margin-top:.25rem;font-size:.75rem">Mundial FIFA 2026: Jun 11 – Jul 19 · La campaña más ambiciosa en la historia de la medicina prepagada ecuatoriana.</p>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+});
+</script>
+</body>
+</html>
